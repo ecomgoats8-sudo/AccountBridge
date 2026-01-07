@@ -1,11 +1,10 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-  Facebook,
   Menu,
   X,
   Shield,
@@ -15,13 +14,14 @@ import {
   DollarSign,
   Users,
   FileCheck,
-  ExternalLink,
-  Linkedin,
   ArrowRight,
   Sparkles,
   TrendingUp,
   Award,
-  Clock,
+  Zap,
+  BarChart3,
+  Target,
+  Repeat,
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { sendEmail } from "@/lib/email";
@@ -32,11 +32,16 @@ const Index = () => {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    accountAge: "",
-    followers: "",
+    brandName: "",
+    website: "",
     details: "",
   });
   const { toast } = useToast();
+
+  // Video state management
+  const [activeVideo, setActiveVideo] = useState<number | null>(null);
+  const video1Ref = useRef<HTMLVideoElement>(null);
+  const video2Ref = useRef<HTMLVideoElement>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -47,27 +52,28 @@ const Index = () => {
 
       if (emailSent) {
         toast({
-          title: "Application Received!",
-          description: "We'll contact you within 24 hours with your valuation.",
+          title: "Inquiry Received!",
+          description:
+            "We'll contact you within 24 hours to discuss your brand.",
         });
         setFormData({
           name: "",
           email: "",
-          accountAge: "",
-          followers: "",
+          brandName: "",
+          website: "",
           details: "",
         });
       } else {
         toast({
           title: "Error",
-          description: "Failed to send application. Please try again.",
+          description: "Failed to send inquiry. Please try again.",
           variant: "destructive",
         });
       }
     } catch (error) {
       toast({
         title: "Error",
-        description: "Failed to send application. Please try again.",
+        description: "Failed to send inquiry. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -90,15 +96,11 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
             <div className="flex items-center gap-3">
-              {/* <div className="relative">
-                <Facebook className="h-10 w-10 text-gold" />
-                <div className="absolute inset-0 blur-xl bg-gold/30"></div>
-              </div> */}
               <span className="text-2xl font-bold text-foreground tracking-tight">
-                Account
+                Supplement
               </span>
               <span className="text-2xl font-bold text-gold tracking-tight">
-                Bridge
+                Scale
               </span>
             </div>
 
@@ -111,16 +113,28 @@ const Index = () => {
                 About
               </button>
               <button
-                onClick={() => scrollToSection("process")}
+                onClick={() => scrollToSection("services")}
                 className="text-sm font-medium text-muted-foreground hover:text-gold transition-all uppercase tracking-wider hover:scale-110"
               >
-                Process
+                Services
+              </button>
+              <button
+                onClick={() => scrollToSection("results")}
+                className="text-sm font-medium text-muted-foreground hover:text-gold transition-all uppercase tracking-wider hover:scale-110"
+              >
+                Results
+              </button>
+              <button
+                onClick={() => scrollToSection("case-study")}
+                className="text-sm font-medium text-muted-foreground hover:text-gold transition-all uppercase tracking-wider hover:scale-110"
+              >
+                Case Study
               </button>
               <Button
                 onClick={() => scrollToSection("contact")}
                 className="bg-gold text-black hover:bg-gold-light font-bold uppercase tracking-wider shadow-[var(--shadow-gold)] hover:scale-105 transition-all relative overflow-hidden group"
               >
-                <span className="relative z-10">Contact Now</span>
+                <span className="relative z-10">Partner With Us</span>
                 <div className="absolute inset-0 bg-gradient-to-r from-gold-light to-gold opacity-0 group-hover:opacity-100 transition-opacity"></div>
               </Button>
             </nav>
@@ -148,16 +162,28 @@ const Index = () => {
                 About
               </button>
               <button
-                onClick={() => scrollToSection("process")}
+                onClick={() => scrollToSection("services")}
                 className="block w-full text-left py-3 px-4 text-sm font-medium text-muted-foreground hover:text-gold hover:bg-muted/10 transition-all uppercase rounded-lg"
               >
-                Process
+                Services
+              </button>
+              <button
+                onClick={() => scrollToSection("results")}
+                className="block w-full text-left py-3 px-4 text-sm font-medium text-muted-foreground hover:text-gold hover:bg-muted/10 transition-all uppercase rounded-lg"
+              >
+                Results
+              </button>
+              <button
+                onClick={() => scrollToSection("case-study")}
+                className="block w-full text-left py-3 px-4 text-sm font-medium text-muted-foreground hover:text-gold hover:bg-muted/10 transition-all uppercase rounded-lg"
+              >
+                Case Study
               </button>
               <Button
                 onClick={() => scrollToSection("contact")}
                 className="w-full bg-gold text-black hover:bg-gold-light font-bold uppercase mt-2"
               >
-                Apply Now
+                Partner With Us
               </Button>
             </nav>
           )}
@@ -176,31 +202,33 @@ const Index = () => {
             <div className="inline-block animate-fade-in">
               <Badge className="bg-gold/10 text-gold border-gold/30 px-6 py-2.5 text-sm font-medium uppercase tracking-widest glow-border">
                 <Sparkles className="w-4 h-4 inline mr-2" />
-                The Facebook Account Marketplace
+                AI-Powered Social Media Growth
               </Badge>
             </div>
 
             <h1 className="text-5xl sm:text-6xl lg:text-8xl font-bebas tracking-tight text-foreground leading-none text-shadow-gold animate-fade-in">
-              TURN YOUR FACEBOOK
+              WE SCALE SUPPLEMENT BRANDS
               <span className="block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent mt-2">
-                ACCOUNT INTO CASH
+                THROUGH AI-POWERED SOCIAL MEDIA
               </span>
             </h1>
 
             <p className="text-xl sm:text-2xl text-muted-foreground max-w-3xl mx-auto font-medium leading-relaxed">
-              Join sellers who've already cashed out. We've paid out{" "}
-              <span className="text-gold font-bold text-3xl">$250K+</span> and
-              counting.
+              Abdallah Nuruddeen & Vivek Katari leverage cutting-edge AI
+              technology to build and manage high-performing social accounts
+              that drive{" "}
+              <span className="text-gold font-bold">real revenue</span> for
+              supplement brands.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6">
               <Button
                 size="lg"
                 className="bg-gold text-black hover:bg-gold-light font-bold text-lg px-12 py-8 uppercase tracking-wider shadow-[var(--shadow-gold)] hover:scale-105 transition-all relative overflow-hidden group"
-                onClick={() => scrollToSection("contact")}
+                onClick={() => scrollToSection("results")}
               >
                 <span className="relative z-10 flex items-center gap-2">
-                  Get Your Free Valuation
+                  View Our Portfolio
                   <ArrowRight className="h-5 w-5" />
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-gold-light to-gold opacity-0 group-hover:opacity-100 transition-opacity"></div>
@@ -213,15 +241,15 @@ const Index = () => {
                   <img
                     key={i}
                     src={`/testimonials/avatar_${i}.png`}
-                    alt={`Satisfied Seller ${i}`}
+                    alt={`Brand Partner ${i}`}
                     className="w-12 h-12 rounded-full object-cover border-2 border-background shadow-lg"
                   />
                 ))}
               </div>
               <div className="text-left">
                 <p className="text-sm text-muted-foreground">
-                  <span className="text-gold font-bold text-lg">100+</span>{" "}
-                  Satisfied Sellers
+                  <span className="text-gold font-bold text-lg">10+</span> Brand
+                  Partners
                 </p>
                 <div className="flex gap-1">
                   {[...Array(5)].map((_, i) => (
@@ -240,56 +268,308 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Video Section */}
-      {/* <section className="py-20 lg:py-32 bg-background relative">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gold/5 to-transparent"></div>
+      {/* Our Numbers Section */}
+      <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-gold/5 via-transparent to-gold/5"></div>
+
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-4xl mx-auto space-y-10">
-            <div className="text-center space-y-4">
-              <div className="inline-block">
-                <Badge className="bg-gold/10 text-gold border-gold/30 px-4 py-2 uppercase tracking-wider">
-                  Watch This First
-                </Badge>
-              </div>
-              <h2 className="text-4xl sm:text-6xl font-bebas text-foreground tracking-tight leading-tight">
-                SEE HOW{" "}
-                <span className="text-gold text-shadow-gold">SIMPLE</span>
-                <br />
-                THE PROCESS REALLY IS
-              </h2>
-            </div>
-            <Card className="overflow-hidden shadow-2xl glow-border bg-card/50 backdrop-blur-sm hover:scale-[1.02] transition-transform">
-              <CardContent className="p-0">
-                <div className="relative aspect-video bg-gradient-to-br from-muted to-secondary/30">
-                  <video
-                    poster="/hero-background.jpg"
-                    className="w-full h-full object-cover"
-                    controls
-                  >
-                    <source src="/hero-video.mp4" type="video/mp4" />
-                    Your browser does not support the video tag.
-                  </video>
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/50 hover:bg-black/40 transition-colors">
-                    <Button
-                      size="lg"
-                      className="rounded-full h-24 w-24 bg-gold hover:bg-gold-light text-black hover:scale-110 transition-all shadow-2xl relative group"
-                    >
-                      <div className="absolute inset-0 rounded-full bg-gold animate-ping opacity-20"></div>
-                      <svg
-                        className="h-12 w-12 ml-1 relative z-10"
-                        fill="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path d="M8 5v14l11-7z" />
-                      </svg>
-                    </Button>
-                  </div>
+          <div className="text-center mb-16">
+            <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
+              Our Numbers
+            </Badge>
+            <h2 className="text-5xl sm:text-6xl font-bebas text-foreground tracking-tight">
+              THE RESULTS{" "}
+              <span className="text-gold text-shadow-gold">SPEAK</span>
+            </h2>
+          </div>
+
+          {/* Statistics Grid */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+            <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
+              <CardContent className="p-10 space-y-6">
+                <div className="relative">
+                  <TrendingUp className="h-20 w-20 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
                 </div>
+                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+                  5M+
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Total Views Generated
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
+              <CardContent className="p-10 space-y-6">
+                <div className="relative">
+                  <BarChart3 className="h-20 w-20 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
+                </div>
+                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+                  15+
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Active Accounts
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
+              <CardContent className="p-10 space-y-6">
+                <div className="relative">
+                  <Users className="h-20 w-20 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
+                </div>
+                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+                  500K+
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Combined Followers
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
+              <CardContent className="p-10 space-y-6">
+                <div className="relative">
+                  <DollarSign className="h-20 w-20 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
+                </div>
+                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+                  $250K+
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Revenue Generated
+                </p>
               </CardContent>
             </Card>
           </div>
         </div>
-      </section> */}
+      </section>
+
+      {/* What We Do Section */}
+      <section
+        id="services"
+        className="py-20 lg:py-32 bg-gradient-to-b from-secondary/20 to-background border-y border-gold/10"
+      >
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-16">
+            <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
+              What We Do
+            </Badge>
+            <h2 className="text-5xl sm:text-6xl font-bebas text-foreground tracking-tight mb-6">
+              AI-POWERED{" "}
+              <span className="text-gold text-shadow-gold">SOCIAL GROWTH</span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              We manage social media accounts specifically for the supplement
+              industry using advanced AI content generation. Our AI-powered
+              approach allows us to create high-volume, high-quality content
+              that attracts engaged audiences interested in fitness, health, and
+              wellness.
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Zap,
+                title: "AI Content Creation",
+                description:
+                  "Use AI to rapidly create and test content across multiple accounts at scale",
+              },
+              {
+                icon: Target,
+                title: "Niche Building",
+                description:
+                  "Build and grow niche accounts in the fitness and wellness space",
+              },
+              {
+                icon: Users,
+                title: "Audience Growth",
+                description:
+                  "Generate content that resonates with health-conscious audiences",
+              },
+              {
+                icon: DollarSign,
+                title: "Brand Partnerships",
+                description:
+                  "Drive measurable sales through data-optimized campaigns",
+              },
+            ].map((item, index) => (
+              <Card
+                key={index}
+                className="text-center glass-card glow-border hover:scale-105 transition-all group"
+              >
+                <CardContent className="p-8 space-y-6">
+                  <div className="relative">
+                    <item.icon className="w-16 h-16 text-gold mx-auto" />
+                    <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/40 transition-colors mx-auto w-16 h-16"></div>
+                  </div>
+                  <h3 className="text-2xl font-bebas text-foreground tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          {/* AI Tools Showcase */}
+          <div className="mt-20">
+            <div className="text-center mb-10">
+              <p className="text-lg text-muted-foreground uppercase tracking-widest font-medium">
+                Powered By Industry-Leading AI Tools
+              </p>
+            </div>
+
+            <div className="relative">
+              {/* Glowing background effect */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gold/5 to-transparent blur-3xl"></div>
+
+              <div className="relative glass-card glow-border rounded-2xl p-8 lg:p-12">
+                <div className="flex flex-wrap justify-center items-center gap-6 lg:gap-10">
+                  {[
+                    {
+                      name: "Nano Banana",
+                      logo: "/tools/nano_banana.png",
+                      color: "from-yellow-400 to-orange-500",
+                    },
+                    {
+                      name: "Veo 3",
+                      logo: "/tools/veo3.png",
+                      color: "from-blue-400 to-purple-500",
+                    },
+                    {
+                      name: "Claude",
+                      logo: "/tools/claude.png",
+                      color: "from-orange-400 to-red-500",
+                    },
+                    {
+                      name: "Higgsfield",
+                      logo: "/tools/higgsfield.png",
+                      color: "from-green-400 to-teal-500",
+                    },
+                    {
+                      name: "Krea",
+                      logo: "/tools/krea.png",
+                      color: "from-pink-400 to-purple-500",
+                    },
+                    {
+                      name: "Heydra",
+                      logo: "/tools/heydra.png",
+                      color: "from-cyan-400 to-blue-500",
+                    },
+                    {
+                      name: "HeyGen",
+                      logo: "/tools/heygen.png",
+                      color: "from-violet-400 to-purple-600",
+                    },
+                  ].map((tool, index) => (
+                    <div
+                      key={index}
+                      className="group relative flex flex-col items-center gap-3"
+                    >
+                      <div className="relative">
+                        <div
+                          className={`absolute inset-0 bg-gradient-to-r ${tool.color} rounded-full blur-xl opacity-0 group-hover:opacity-60 transition-opacity duration-300 scale-110`}
+                        ></div>
+                        <div className="relative w-20 h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden border-2 border-gold/30 group-hover:border-gold transition-all duration-300 group-hover:scale-110 bg-secondary/50">
+                          <img
+                            src={tool.logo}
+                            alt={tool.name}
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      </div>
+                      <span className="text-sm font-bold text-muted-foreground group-hover:text-gold transition-colors text-center">
+                        {tool.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="mt-8 text-center">
+                  <p className="text-muted-foreground text-sm">
+                    We leverage{" "}
+                    <span className="text-gold font-semibold">
+                      7+ cutting-edge AI platforms
+                    </span>{" "}
+                    to create diverse, high-quality content at scale
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* The AI Advantage Section */}
+      <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gold/5 to-transparent"></div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16">
+            <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
+              Our Edge
+            </Badge>
+            <h2 className="text-5xl sm:text-6xl font-bebas text-foreground tracking-tight">
+              THE AI{" "}
+              <span className="text-gold text-shadow-gold">ADVANTAGE</span>
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {[
+              {
+                icon: TrendingUp,
+                title: "Scale Without Compromise",
+                description:
+                  "AI allows us to manage multiple high-performing accounts simultaneously while maintaining content quality and consistency.",
+              },
+              {
+                icon: BarChart3,
+                title: "Data-Driven Content",
+                description:
+                  "Our AI analyzes what works and continuously optimizes content strategy based on real performance metrics.",
+              },
+              {
+                icon: Repeat,
+                title: "Rapid Testing & Iteration",
+                description:
+                  "We can test dozens of content variations to find what resonates best with each audience segment.",
+              },
+              {
+                icon: DollarSign,
+                title: "Cost-Effective Growth",
+                description:
+                  "AI-powered content creation means better ROI for our brand partners—more reach, less overhead.",
+              },
+            ].map((item, index) => (
+              <div
+                key={index}
+                className="flex gap-6 p-8 glass-card glow-border rounded-lg hover:scale-105 transition-transform"
+              >
+                <div className="relative flex-shrink-0">
+                  <item.icon className="h-12 w-12 text-gold" />
+                  <div className="absolute inset-0 blur-xl bg-gold/20"></div>
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bebas text-foreground tracking-tight mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* About Section */}
       <section
@@ -317,12 +597,13 @@ const Index = () => {
                   <Award className="w-6 h-6 text-gold flex-shrink-0 mt-1" />
                   <div>
                     <p className="text-foreground font-bold mb-2">
-                      AccountBridge Digital Solutions
+                      Social Media Should Drive Sales, Not Just Likes
                     </p>
-                    {/* <p>
-                      A legitimate, registered business specialized in theme
-                      page acquisitions since 2024.
-                    </p> */}
+                    <p>
+                      Abdallah Nuruddeen and Vivek Katari built this business on
+                      a simple principle: social media success means real
+                      revenue, not vanity metrics.
+                    </p>
                   </div>
                 </div>
 
@@ -330,12 +611,12 @@ const Index = () => {
                   <TrendingUp className="w-6 h-6 text-gold flex-shrink-0 mt-1" />
                   <div>
                     <p className="text-foreground font-bold mb-2">
-                      Our Mission
+                      Supplement Industry Specialists
                     </p>
                     <p>
-                      We help individuals and businesses exit Facebook pages on
-                      their terms, providing transparent valuations and fast
-                      payments for quality accounts.
+                      We specialize exclusively in the supplement industry
+                      because we understand the market, the audience, and what
+                      converts viewers into customers.
                     </p>
                   </div>
                 </div>
@@ -350,15 +631,6 @@ const Index = () => {
                       ecomgoats8@gmail.com
                     </a>
                   </p>
-                  {/* <p className="flex items-center gap-2">
-                    <ExternalLink className="w-5 h-5 text-gold" />
-                    <a
-                      href="https://www.accountbridge.digital"
-                      className="text-gold hover:text-gold-light underline transition-colors font-medium"
-                    >
-                      www.accountbridge.digital
-                    </a>
-                  </p> */}
                 </div>
               </div>
             </div>
@@ -423,259 +695,461 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Proven Track Record */}
-      <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
+      {/* Results/Portfolio Section */}
+      <section
+        id="results"
+        className="py-20 lg:py-32 bg-background relative overflow-hidden"
+      >
         <div className="absolute inset-0 bg-gradient-to-b from-gold/5 via-transparent to-gold/5"></div>
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="text-center mb-16">
             <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
-              Real Results
+              Our Results
             </Badge>
             <h2 className="text-5xl sm:text-6xl font-bebas text-foreground tracking-tight">
-              THE NUMBERS{" "}
-              <span className="text-gold text-shadow-gold">DON'T LIE</span>
+              BRANDS WE'VE{" "}
+              <span className="text-gold text-shadow-gold">PARTNERED WITH</span>
             </h2>
+            <p className="text-xl text-muted-foreground mt-4 max-w-2xl mx-auto">
+              We've partnered our managed accounts with leading supplement
+              brands, delivering campaigns that generate authentic engagement
+              and conversions.
+            </p>
           </div>
 
-          {/* Statistics Grid */}
-          <div className="grid sm:grid-cols-3 gap-8 mb-20">
+          {/* Results Metrics */}
+          <div className="grid sm:grid-cols-3 gap-8 mb-16">
             <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
-              <CardContent className="p-10 space-y-6">
-                <div className="relative">
-                  <CheckCircle className="h-20 w-20 text-green-500 mx-auto" />
-                  <div className="absolute inset-0 blur-2xl bg-green-500/20 group-hover:bg-green-500/30 transition-colors"></div>
-                </div>
-                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
-                  100+
+              <CardContent className="p-10 space-y-4">
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+                  5M+
                 </h3>
                 <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
-                  Accounts Acquired
+                  Views on Branded Content
                 </p>
-                <p className="text-xs text-muted-foreground">Since 2024</p>
               </CardContent>
             </Card>
 
             <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
-              <CardContent className="p-10 space-y-6">
-                <div className="relative">
-                  <DollarSign className="h-20 w-20 text-gold mx-auto" />
-                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
-                </div>
-                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+              <CardContent className="p-10 space-y-4">
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
+                  8.5%
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Average Engagement Rate
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
+              <CardContent className="p-10 space-y-4">
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
                   $250K+
                 </h3>
                 <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
-                  Paid to Sellers
+                  Tracked Revenue
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  Fair Market Value
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Rosabella Case Study Section */}
+      <section
+        id="case-study"
+        className="py-20 lg:py-32 bg-gradient-to-b from-background via-secondary/10 to-background relative overflow-hidden"
+      >
+        {/* Background Effects */}
+        <div className="absolute inset-0">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+        </div>
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          {/* Section Header */}
+          <div className="text-center mb-20">
+            <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
+              Featured Case Study
+            </Badge>
+            <h2 className="text-5xl sm:text-7xl font-bebas text-foreground tracking-tight mb-6">
+              ROSABELLA{" "}
+              <span className="bg-gradient-to-r from-gold via-gold to-gold bg-clip-text text-transparent">
+                SUCCESS STORY
+              </span>
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+              How we generated{" "}
+              <span className="text-gold font-bold">$100,000+ in sales</span>{" "}
+              for Rosabella's electrolyte supplements using AI-powered video
+              content
+            </p>
+          </div>
+
+          {/* Brand Overview Card */}
+          <Card className="max-w-6xl mx-auto glass-card mb-16 overflow-hidden relative group">
+            <div className="absolute inset-0 bg-gradient-to-r from-gold/5 via-transparent to-gold/5 opacity-50"></div>
+            <CardContent className="p-0">
+              <div className="grid lg:grid-cols-2">
+                {/* Brand Image Side - Flip Card */}
+                <div className="relative min-h-[400px] bg-gradient-to-br from-gold/30 via-gold/20 to-transparent flex items-center justify-center p-8">
+                  <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(234,179,8,0.2),transparent_70%)]"></div>
+
+                  {/* Flip Card Container */}
+                  <div className="flip-card w-full h-64 sm:h-80 relative z-10">
+                    <div className="flip-card-inner">
+                      {/* Front - Brand Logo */}
+                      <div className="flip-card-front rounded-xl overflow-hidden shadow-2xl">
+                        <img
+                          src="/case-studies/rosabella_brand_transparent.png"
+                          alt="Rosabella Brand Logo"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+
+                      {/* Back - Products Showcase */}
+                      <div className="flip-card-back rounded-xl overflow-hidden shadow-2xl">
+                        <img
+                          src="/case-studies/rosabella_products.png"
+                          alt="Rosabella Products"
+                          className="w-full h-full object-contain"
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Hover Hint */}
+                  <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-gold/70 text-sm font-medium flex items-center gap-2">
+                    <Sparkles className="w-4 h-4" />
+                    Hover to see products
+                  </div>
+                </div>
+
+                {/* Brand Info Side */}
+                <div className="p-10 lg:p-14 space-y-8">
+                  <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-gold flex items-center justify-center text-white font-bold text-2xl shadow-lg">
+                      R
+                    </div>
+                    <div>
+                      <h3 className="text-3xl font-bebas text-foreground tracking-tight">
+                        ROSABELLA
+                      </h3>
+                      <p className="text-gold font-medium">
+                        Premium Electrolyte Supplements
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-4">
+                    <div className="p-4 rounded-lg bg-secondary/30 border border-gold/20">
+                      <p className="text-sm text-gold font-bold uppercase tracking-wider mb-1">
+                        Brand Category
+                      </p>
+                      <p className="text-lg text-foreground">
+                        Electrolyte & Hydration Supplements
+                      </p>
+                    </div>
+                    <div className="p-4 rounded-lg bg-secondary/30 border border-gold/20">
+                      <p className="text-sm text-gold font-bold uppercase tracking-wider mb-1">
+                        Platform
+                      </p>
+                      <p className="text-lg text-foreground flex items-center gap-2">
+                        <span className="w-5 h-5 bg-[#FF9900] rounded flex items-center justify-center text-black text-xs font-bold">
+                          A
+                        </span>
+                        Amazon Marketplace
+                      </p>
+                    </div>
+                    <a
+                      href="https://www.amazon.com/stores/Rosabella/page/FAB42A6B-B899-4FC5-A332-A61321B2CEAD"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-gold hover:text-gold-light transition-colors font-medium"
+                    >
+                      View on Amazon
+                      <ArrowRight className="w-4 h-4" />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Results Metrics */}
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16 max-w-6xl mx-auto">
+            <Card className="text-center glass-card hover:scale-105 transition-all group border-gold/20 hover:border-gold/40">
+              <CardContent className="p-8 space-y-4">
+                <div className="relative">
+                  <DollarSign className="h-16 w-16 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
+                </div>
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold bg-clip-text text-transparent">
+                  $100K+
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Revenue Generated
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="text-center glass-card glow-border hover:scale-105 transition-all group">
-              <CardContent className="p-10 space-y-6">
+            <Card className="text-center glass-card hover:scale-105 transition-all group border-gold/20 hover:border-gold/40">
+              <CardContent className="p-8 space-y-4">
                 <div className="relative">
-                  <Users className="h-20 w-20 text-gold mx-auto" />
+                  <TrendingUp className="h-16 w-16 text-gold mx-auto" />
                   <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
                 </div>
-                <h3 className="text-6xl font-bebas bg-gradient-to-r from-gold to-gold-light bg-clip-text text-transparent">
-                  98%
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold bg-clip-text text-transparent">
+                  2M+
                 </h3>
                 <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
-                  Satisfaction Rate
+                  Video Views
                 </p>
-                <p className="text-xs text-muted-foreground">5-Star Reviews</p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center glass-card hover:scale-105 transition-all group border-gold/20 hover:border-gold/40">
+              <CardContent className="p-8 space-y-4">
+                <div className="relative">
+                  <Zap className="h-16 w-16 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
+                </div>
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold bg-clip-text text-transparent">
+                  AI
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Powered Content
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card className="text-center glass-card hover:scale-105 transition-all group border-gold/20 hover:border-gold/40">
+              <CardContent className="p-8 space-y-4">
+                <div className="relative">
+                  <Award className="h-16 w-16 text-gold mx-auto" />
+                  <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/30 transition-colors"></div>
+                </div>
+                <h3 className="text-5xl font-bebas bg-gradient-to-r from-gold to-gold bg-clip-text text-transparent">
+                  #1
+                </h3>
+                <p className="text-muted-foreground font-bold uppercase tracking-wider text-sm">
+                  Top Performing Partner
+                </p>
               </CardContent>
             </Card>
           </div>
 
-          {/* Featured Case Study */}
-          <Card className="max-w-5xl mx-auto glass-card glow-border hover:shadow-2xl transition-shadow">
-            <CardContent className="p-10 lg:p-14 space-y-8">
-              <div className="flex items-center gap-4">
-                <div className="relative">
-                  <FileCheck className="h-12 w-12 text-gold" />
-                  <div className="absolute inset-0 blur-xl bg-gold/30"></div>
+          {/* AI Videos Showcase */}
+          <div className="max-w-6xl mx-auto mb-16">
+            <div className="text-center mb-12">
+              <h3 className="text-4xl font-bebas text-foreground tracking-tight mb-4">
+                OUR <span className="text-gold">AI-GENERATED</span> VIDEOS
+              </h3>
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+                These AI-powered videos drove massive engagement and sales for
+                Rosabella's electrolyte products
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8">
+              {/* Video 1 */}
+              <Card className="glass-card overflow-hidden group border-gold/20 hover:border-gold/40 transition-colors">
+                <div className="relative aspect-[9/16]">
+                  {/* Video Element */}
+                  <video
+                    ref={video1Ref}
+                    className="w-full h-full object-cover"
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    onPlay={() => {
+                      setActiveVideo(1);
+                      if (video2Ref.current) video2Ref.current.pause();
+                    }}
+                    onPause={() => {
+                      if (activeVideo === 1) setActiveVideo(null);
+                    }}
+                    onEnded={() => setActiveVideo(null)}
+                  >
+                    <source
+                      src="/case-studies/videoSample1.mp4"
+                      type="video/mp4"
+                    />
+                    Your browser does not support the video tag.
+                  </video>
+
+                  {/* Play Button Overlay */}
+                  {activeVideo !== 1 && (
+                    <div
+                      className="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity hover:bg-black/40 cursor-pointer"
+                      onClick={() => {
+                        if (video1Ref.current) video1Ref.current.play();
+                      }}
+                    >
+                      <div className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+                        <svg
+                          className="w-10 h-10 text-white ml-1"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* AI Badge */}
+                  <div className="absolute top-4 right-4 flex gap-2 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full pointer-events-none">
+                    <span
+                      className={`w-3 h-3 rounded-full ${activeVideo === 1 ? "bg-red-500" : "bg-gold"} animate-pulse`}
+                    ></span>
+                    <span className="text-xs text-gold font-medium">
+                      {activeVideo === 1 ? "Playing" : "AI Generated"}
+                    </span>
+                  </div>
                 </div>
-                <h3 className="text-4xl font-bebas text-gold tracking-tight">
-                  SUCCESS STORY
-                </h3>
+              </Card>
+
+              {/* Video 2 */}
+              <Card className="glass-card overflow-hidden group border-gold/20 hover:border-gold/40 transition-colors">
+                <div className="relative aspect-[9/16]">
+                  {/* Video Element */}
+                  <video
+                    ref={video2Ref}
+                    className="w-full h-full object-cover"
+                    loop
+                    muted
+                    playsInline
+                    controls
+                    onPlay={() => {
+                      setActiveVideo(2);
+                      if (video1Ref.current) video1Ref.current.pause();
+                    }}
+                    onPause={() => {
+                      if (activeVideo === 2) setActiveVideo(null);
+                    }}
+                    onEnded={() => setActiveVideo(null)}
+                  >
+                    <source
+                      src="/case-studies/videoSample2.mp4"
+                      type="video/mp4"
+                    />
+                    Your browser does not support the video tag.
+                  </video>
+
+                  {/* Play Button Overlay */}
+                  {activeVideo !== 2 && (
+                    <div
+                      className="absolute inset-0 flex items-center justify-center bg-black/30 transition-opacity hover:bg-black/40 cursor-pointer"
+                      onClick={() => {
+                        if (video2Ref.current) video2Ref.current.play();
+                      }}
+                    >
+                      <div className="w-20 h-20 rounded-full bg-gold/90 flex items-center justify-center shadow-2xl hover:scale-110 transition-transform">
+                        <svg
+                          className="w-10 h-10 text-white ml-1"
+                          fill="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path d="M8 5v14l11-7z" />
+                        </svg>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* AI Badge */}
+                  <div className="absolute top-4 right-4 flex gap-2 bg-black/50 backdrop-blur-sm px-3 py-1.5 rounded-full pointer-events-none">
+                    <span
+                      className={`w-3 h-3 rounded-full ${activeVideo === 2 ? "bg-red-500" : "bg-gold"} animate-pulse`}
+                    ></span>
+                    <span className="text-xs text-gold font-medium">
+                      {activeVideo === 2 ? "Playing" : "AI Generated"}
+                    </span>
+                  </div>
+                </div>
+              </Card>
+            </div>
+          </div>
+
+          {/* Testimonial/Quote */}
+          <Card className="max-w-4xl mx-auto glass-card border-gold/20">
+            <CardContent className="p-10 lg:p-14">
+              <div className="text-center space-y-6">
+                <div className="flex justify-center gap-1">
+                  {[...Array(5)].map((_, i) => (
+                    <svg
+                      key={i}
+                      className="w-8 h-8 fill-gold"
+                      viewBox="0 0 20 20"
+                    >
+                      <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z" />
+                    </svg>
+                  ))}
+                </div>
+                <blockquote className="text-2xl lg:text-3xl font-medium text-foreground leading-relaxed italic">
+                  "The AI video approach transformed our Amazon presence. We
+                  went from struggling to stand out to generating over $100K in
+                  sales with content that truly connects with our audience."
+                </blockquote>
+                <div className="flex items-center justify-center gap-4 pt-4">
+                  <div className="w-16 h-16 rounded-full bg-gradient-to-br from-gold to-gold flex items-center justify-center text-white font-bold text-xl">
+                    R
+                  </div>
+                  <div className="text-left">
+                    <p className="text-foreground font-bold text-lg">
+                      Rosabella Team
+                    </p>
+                    <p className="text-gold text-sm font-medium">
+                      Amazon Supplement Brand
+                    </p>
+                  </div>
+                </div>
               </div>
-
-              <div className="grid md:grid-cols-2 gap-8">
-                <div className="space-y-4">
-                  <div className="p-4 rounded-lg bg-secondary/30 border border-gold/10">
-                    <p className="text-sm text-gold font-bold uppercase tracking-wider mb-1">
-                      Client
-                    </p>
-                    <p className="text-lg text-foreground">
-                      Facbook page in the health niche
-                    </p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-secondary/30 border border-gold/10">
-                    <p className="text-sm text-gold font-bold uppercase tracking-wider mb-1">
-                      Account Details
-                    </p>
-                    <p className="text-lg text-foreground">
-                      400K followers • 2-year history • High engagement
-                    </p>
-                  </div>
-                </div>
-
-                <div className="space-y-4">
-                  <div className="p-4 rounded-lg bg-gold/10 border border-gold/30">
-                    <p className="text-sm text-gold font-bold uppercase tracking-wider mb-1">
-                      Purchase Price
-                    </p>
-                    <p className="text-4xl font-bebas text-gold">$7,500</p>
-                  </div>
-                  <div className="p-4 rounded-lg bg-secondary/30 border border-gold/10">
-                    <p className="text-sm text-gold font-bold uppercase tracking-wider mb-1 flex items-center gap-2">
-                      <Clock className="w-4 h-4" />
-                      Timeline
-                    </p>
-                    <p className="text-lg text-foreground">
-                      48 hours from inquiry to payment
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <blockquote className="border-l-4 border-gold pl-8 py-6 italic text-foreground text-xl leading-relaxed bg-gradient-to-r from-gold/5 to-transparent rounded-r-lg">
-                "The process was incredibly smooth. They verified everything
-                professionally, offered a fair price, and the funds were in my
-                account within 2 days. Highly recommend!"
-                <footer className="text-base text-gold font-bold not-italic mt-4 flex items-center gap-2">
-                  <Award className="w-5 h-5" />
-                  M.T., California
-                </footer>
-              </blockquote>
-
-              {/* <a
-                href="#"
-                className="inline-flex items-center gap-2 text-gold hover:text-gold-light font-bold uppercase tracking-wider transition-all hover:gap-4"
-              >
-                View Full Portfolio
-                <ExternalLink className="h-5 w-5" />
-              </a> */}
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* How It Works */}
-      <section
-        id="process"
-        className="py-20 lg:py-32 bg-gradient-to-b from-secondary/20 to-background border-y border-gold/10"
-      >
+      {/* Why Choose Us Section */}
+      <section className="py-20 lg:py-32 bg-gradient-to-b from-secondary/20 to-background border-y border-gold/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
-              Simple Process
-            </Badge>
-            <h2 className="text-5xl sm:text-6xl font-bebas text-foreground tracking-tight mb-4">
-              FROM APPLICATION TO{" "}
-              <span className="text-gold text-shadow-gold">CASH</span>
-            </h2>
-            <p className="text-xl text-muted-foreground">
-              Get paid in as little as{" "}
-              <span className="text-gold font-bold">48 hours</span>
-            </p>
-          </div>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-            {/* Connection Lines */}
-            <div className="hidden lg:block absolute top-1/3 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-gold/0 via-gold/50 to-gold/0"></div>
-
-            {[
-              {
-                step: "1",
-                icon: FileText,
-                title: "Submit Details",
-                description: "Quick 5-minute form with your account info",
-              },
-              {
-                step: "2",
-                icon: DollarSign,
-                title: "Get Valuation",
-                description: "Fair market offer within 24 hours",
-              },
-              {
-                step: "3",
-                icon: Shield,
-                title: "Verification",
-                description: "Secure authenticity and ownership check",
-              },
-              {
-                step: "4",
-                icon: CheckCircle,
-                title: "Get Paid",
-                description: "Wire transfer or crypto payment",
-              },
-            ].map((item, index) => (
-              <Card
-                key={item.step}
-                className="text-center glass-card glow-border hover:scale-105 transition-all group relative"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                <CardContent className="p-8 space-y-6">
-                  <div className="relative">
-                    <div className="h-20 w-20 rounded-full bg-gradient-to-br from-gold to-gold-light flex items-center justify-center text-4xl font-bebas text-black mx-auto shadow-[var(--shadow-gold)] group-hover:scale-110 transition-transform">
-                      {item.step}
-                    </div>
-                    <div className="absolute inset-0 blur-2xl bg-gold/20 group-hover:bg-gold/40 transition-colors mx-auto w-20 h-20"></div>
-                  </div>
-
-                  <item.icon className="w-10 h-10 text-gold mx-auto" />
-
-                  <h3 className="text-2xl font-bebas text-foreground tracking-tight">
-                    {item.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {item.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Trust Indicators */}
-      <section className="py-20 lg:py-32 bg-background relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-gold/5 to-transparent"></div>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center mb-16">
-            <Badge className="bg-gold/10 text-gold border-gold/30 mb-4 uppercase tracking-wider">
-              Your Security Matters
+              Why Us
             </Badge>
             <h2 className="text-5xl sm:text-6xl font-bebas text-foreground tracking-tight">
-              BUILT ON <span className="text-gold text-shadow-gold">TRUST</span>
+              WHY SUPPLEMENT BRANDS{" "}
+              <span className="text-gold text-shadow-gold">CHOOSE US</span>
             </h2>
           </div>
 
-          <div className="grid sm:grid-cols-3 gap-8 max-w-6xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
             {[
               {
+                icon: Target,
+                title: "Niche Expertise",
+                description:
+                  "We understand the supplement industry and know how to reach buyers, not just scrollers.",
+              },
+              {
+                icon: Users,
+                title: "Authentic Audiences",
+                description:
+                  "Our accounts have real, engaged followers who trust our content and recommendations.",
+              },
+              {
+                icon: BarChart3,
+                title: "Proven ROI",
+                description:
+                  "Every partnership is tracked with clear metrics: views, engagement, clicks, and revenue.",
+              },
+              {
                 icon: Shield,
-                title: "Secure Transfers",
+                title: "Full-Service Management",
                 description:
-                  "All transactions protected by escrow service and legal contracts",
-              },
-              {
-                icon: FileText,
-                title: "Legal Compliance",
-                description:
-                  "Full compliance with digital asset transfer and privacy laws",
-              },
-              {
-                icon: Mail,
-                title: "24/7 Support",
-                description:
-                  "Dedicated account manager throughout the entire process",
+                  "We handle everything from content creation to brand negotiations and campaign reporting.",
               },
             ].map((item, index) => (
               <div
@@ -711,17 +1185,19 @@ const Index = () => {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-2xl mx-auto text-center space-y-6 mb-12">
             <Badge className="bg-gold/10 text-gold border-gold/30 uppercase tracking-wider">
-              Ready to Cash Out?
+              Partner With Us
             </Badge>
             <h2 className="text-5xl sm:text-7xl font-bebas text-foreground tracking-tight leading-tight">
-              GET YOUR FREE
+              LET'S SCALE YOUR
               <span className="block text-gold text-shadow-gold">
-                VALUATION NOW
+                SUPPLEMENT BRAND
               </span>
             </h2>
             <p className="text-xl text-muted-foreground">
-              Response time:{" "}
-              <span className="text-gold font-bold">Under 24 hours</span>
+              <span className="text-gold font-bold">
+                For Supplement Brands:
+              </span>{" "}
+              Get your products in front of engaged, conversion-ready audiences.
             </p>
           </div>
 
@@ -772,36 +1248,36 @@ const Index = () => {
                 <div className="grid sm:grid-cols-2 gap-6">
                   <div>
                     <label
-                      htmlFor="accountAge"
+                      htmlFor="brandName"
                       className="block text-sm font-bold mb-3 text-foreground uppercase tracking-wider"
                     >
-                      Account Age
+                      Brand Name
                     </label>
                     <Input
-                      id="accountAge"
+                      id="brandName"
                       type="text"
-                      placeholder="e.g., 5 years"
-                      value={formData.accountAge}
+                      placeholder="Your Supplement Brand"
+                      value={formData.brandName}
                       onChange={(e) =>
-                        setFormData({ ...formData, accountAge: e.target.value })
+                        setFormData({ ...formData, brandName: e.target.value })
                       }
                       className="w-full bg-secondary/50 border-gold/20 focus:border-gold h-12 text-lg"
                     />
                   </div>
                   <div>
                     <label
-                      htmlFor="followers"
+                      htmlFor="website"
                       className="block text-sm font-bold mb-3 text-foreground uppercase tracking-wider"
                     >
-                      Followers/Friends
+                      Website
                     </label>
                     <Input
-                      id="followers"
+                      id="website"
                       type="text"
-                      placeholder="e.g., 10,000"
-                      value={formData.followers}
+                      placeholder="www.yourbrand.com"
+                      value={formData.website}
                       onChange={(e) =>
-                        setFormData({ ...formData, followers: e.target.value })
+                        setFormData({ ...formData, website: e.target.value })
                       }
                       className="w-full bg-secondary/50 border-gold/20 focus:border-gold h-12 text-lg"
                     />
@@ -813,12 +1289,12 @@ const Index = () => {
                     htmlFor="details"
                     className="block text-sm font-bold mb-3 text-foreground uppercase tracking-wider"
                   >
-                    Additional Details
+                    Tell Us About Your Brand
                   </label>
                   <Textarea
                     id="details"
                     rows={5}
-                    placeholder="Tell us about your account's engagement, niche, content type, or any other relevant details..."
+                    placeholder="What products do you sell? What are your marketing goals? What social platforms are you interested in?"
                     value={formData.details}
                     onChange={(e) =>
                       setFormData({ ...formData, details: e.target.value })
@@ -841,7 +1317,7 @@ const Index = () => {
                       </>
                     ) : (
                       <>
-                        Submit for Valuation
+                        Let's Discuss Your Brand
                         <ArrowRight className="h-6 w-6" />
                       </>
                     )}
@@ -872,20 +1348,16 @@ const Index = () => {
             {/* Column 1 */}
             <div className="space-y-6">
               <div className="flex items-center gap-3">
-                {/* <div className="relative">
-                  <Facebook className="h-12 w-12 text-gold" />
-                  <div className="absolute inset-0 blur-xl bg-gold/30"></div>
-                </div> */}
                 <span className="text-2xl font-bold text-foreground tracking-tight">
-                  Account
+                  Supplement
                 </span>
                 <span className="text-2xl font-bold text-gold tracking-tight">
-                  Bridge
+                  Scale
                 </span>
               </div>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                Professional Facebook account acquisition services since 2024.
-                Trusted by 100+ sellers.
+                AI-powered social media management for supplement brands.
+                Driving real revenue, not just likes.
               </p>
             </div>
 
@@ -922,7 +1394,7 @@ const Index = () => {
 
           <div className="border-t border-gold/20 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-sm text-muted-foreground">
-              © 2024 AccountBridge Digital Solutions. All rights reserved.
+              © 2024 Supplement Scale. All rights reserved.
             </p>
           </div>
         </div>
